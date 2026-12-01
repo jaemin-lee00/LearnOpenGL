@@ -163,6 +163,8 @@
   <ItemGroup>
     <None Include="src\shaders\advanced_lighting.fs" />
     <None Include="src\shaders\advanced_lighting.vs" />
+    <None Include="src\shaders\quad.fs" />
+    <None Include="src\shaders\quad.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
