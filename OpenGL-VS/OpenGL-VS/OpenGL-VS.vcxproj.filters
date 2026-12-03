@@ -44,5 +44,11 @@
     <None Include="src\shaders\quad.fs">
       <Filter>shaders</Filter>
     </None>
+    <None Include="src\shaders\shadow.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="src\shaders\shadow.fs">
+      <Filter>shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>
