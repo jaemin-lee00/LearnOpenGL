@@ -38,14 +38,5 @@
     <None Include="src\shaders\advanced_lighting.fs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\shadow.vs">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="src\shaders\shadow.fs">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="src\shaders\shadow.gs">
-      <Filter>shaders</Filter>
-    </None>
   </ItemGroup>
 </Project>

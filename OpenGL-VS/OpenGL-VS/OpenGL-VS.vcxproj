@@ -163,9 +163,6 @@
   <ItemGroup>
     <None Include="src\shaders\advanced_lighting.fs" />
     <None Include="src\shaders\advanced_lighting.vs" />
-    <None Include="src\shaders\shadow.fs" />
-    <None Include="src\shaders\shadow.gs" />
-    <None Include="src\shaders\shadow.vs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -44,7 +44,7 @@ public:
     };
 private:
 
-    void loadModel(string path) {
+    void loadModel(string const &path) {
         Assimp::Importer importer;
         const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs);
 
@@ -74,18 +74,22 @@ private:
         vector<unsigned int> indices;
         vector<Texture> textures;
 
-
-
         // Process vertices
         for (unsigned int i = 0; i < mesh->mNumVertices; i++) {
             Vertex vertex;
+			glm::vec3 vector;
+            
+			vector.x = mesh->mVertices[i].x;
+			vector.y = mesh->mVertices[i].y;
+			vector.z = mesh->mVertices[i].z;
+            vertex.Position = vector;
 
-
-            // Process position
-            vertex.Position = glm::vec3(mesh->mVertices[i].x, mesh->mVertices[i].y, mesh->mVertices[i].z);
-            // Process normal
-            if (mesh->mNormals) {
-                vertex.Normal = glm::vec3(mesh->mNormals[i].x, mesh->mNormals[i].y, mesh->mNormals[i].z);
+            if (mesh->HasNormals())
+            {
+				vector.x = mesh->mNormals[i].x;
+				vector.y = mesh->mNormals[i].y; 
+				vector.z = mesh->mNormals[i].z;
+				vertex.Normal = vector;
             }
 
             if (mesh->mTextureCoords[0]) { // does the mesh contain texture coordinates?
@@ -93,6 +97,16 @@ private:
                 vec.x = mesh->mTextureCoords[0][i].x;
                 vec.y = mesh->mTextureCoords[0][i].y;
                 vertex.TexCoords = vec;
+
+				vector.x = mesh->mTangents[i].x;
+				vector.y = mesh->mTangents[i].y;
+				vector.z = mesh->mTangents[i].z;
+				vertex.Tangent = vector;
+
+				vector.x = mesh->mBitangents[i].x;
+				vector.y = mesh->mBitangents[i].y;
+				vector.z = mesh->mBitangents[i].z;
+				vertex.Bitangent = vector;
             }
             else {
                 vertex.TexCoords = glm::vec2(0.0f, 0.0f);
