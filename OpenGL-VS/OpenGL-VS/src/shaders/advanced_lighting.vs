@@ -25,11 +25,10 @@ void main()
 	vs_out.FragPos = vec3(model * vec4(aPos, 1.0));
 	vs_out.TexCoords = aTexCoords;
 
-    mat3 normalMatrix = transpose(inverse(mat3(model)));
-	vec3 T = normalize(normalMatrix * aTangent);
-	vec3 N = normalize(normalMatrix * aNormal);
-	T = normalize(T - dot(T, N) * N);
-	vec3 B = cross(N, T);
+	mat3 modelBasis = mat3(model);
+	vec3 T = normalize(modelBasis * aTangent);
+	vec3 B = normalize(modelBasis * aBitangent);
+	vec3 N = normalize(modelBasis * aNormal);
 
 	mat3 TBN = transpose(mat3(T, B, N));
 	vs_out.TangentLightPos = TBN * lightPos;

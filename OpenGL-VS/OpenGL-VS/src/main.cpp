@@ -14,14 +14,14 @@
 #include <iostream>
 // Document adress
 //
-//  Last file update date : 2026-12-11 07:00
+//  Last file update date : 2026-12-14 05:00
 //
 //  <<theme>> : Parallax Mapping
 //  https://learnopengl.com/Advanced-Lighting/  -Theme-
 // 
 /*  
-*   Done : Noraml Mapping
-*   Todo : Parallax Mapping
+*   Done : Parallax Mapping
+*   Todo : HDR
 */
 
 // Namespace for cleaner code
@@ -37,6 +37,8 @@ void renderQuad();
 // Screen constants
 const unsigned int SCR_WIDTH = 800;
 const unsigned int SCR_HEIGHT = 600;
+
+float heightScale = 0.1f;
 
 // Camera
 Camera camera(glm::vec3(0.0f, 0.0f, 3.0f)); // Initial camera position
@@ -124,12 +126,14 @@ void mainLoop() {
 
 	Shader shader("src/shaders/advanced_lighting.vs", "src/shaders/advanced_lighting.fs");
 
-	unsigned int diffuseMap = loadTexture("resources/textures/brickwall.jpg");
-	unsigned int normalMap = loadTexture("resources/textures/brickwall_normal.jpg");
+	unsigned int diffuseMap = loadTexture("resources/textures/bricks2.jpg");
+	unsigned int normalMap = loadTexture("resources/textures/bricks2_normal.jpg");
+	unsigned int heightMap = loadTexture("resources/textures/bricks2_disp.jpg");
 
 	shader.use();
 	shader.setInt("diffuseMap", 0);
 	shader.setInt("normalMap", 1);
+	shader.setInt("depthMap", 2);
 
 	glm::vec3 lightPos(0.5f, 1.0f, 0.3f);
 
@@ -152,21 +156,27 @@ void mainLoop() {
 		shader.setMat4("projection", projection);
 		shader.setMat4("view", view);
 
+		// Rotating brick wall
 		glm::mat4 model = glm::mat4(1.0f);
 		model = glm::rotate(model, glm::radians((float)glfwGetTime() * -10.0f), glm::normalize(glm::vec3(1.0, 0.0, 1.0)));
 		shader.setMat4("model", model);
 		shader.setVec3("viewPos", camera.Position);
 		shader.setVec3("lightPos", lightPos);
+		shader.setFloat("heightScale", heightScale);
+
 		glActiveTexture(GL_TEXTURE0);
 		glBindTexture(GL_TEXTURE_2D, diffuseMap);
 		glActiveTexture(GL_TEXTURE1);
 		glBindTexture(GL_TEXTURE_2D, normalMap);
+		glActiveTexture(GL_TEXTURE2);
+		glBindTexture(GL_TEXTURE_2D, heightMap);
 		renderQuad();
 
+		// Draw the same material again at the light position.
 		model = glm::mat4(1.0f);
 		model = glm::translate(model, lightPos);
 		model = glm::scale(model, glm::vec3(0.1f));
-        shader.setMat4("model", model);
+		shader.setMat4("model", model);
 		renderQuad();
 
 		// Swap buffers and poll IO events
@@ -276,6 +286,19 @@ void processInput(GLFWwindow* window) {
 		camera.ProcessKeyboard(LEFT, deltaTime);
 	if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
 		camera.ProcessKeyboard(RIGHT, deltaTime);
+
+	if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) {
+		if (heightScale > 0.0f)
+			heightScale -= 0.0005f;
+		else
+			heightScale = 0.0f;
+	}
+	else if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) {
+		if (heightScale < 1.0f)
+			heightScale += 0.0005f;
+		else
+			heightScale = 1.0f;
+	}
 }
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
@@ -341,6 +364,7 @@ unsigned int loadTexture(char const* path) {
 
 		glBindTexture(GL_TEXTURE_2D, textureID);
 		glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+		stbi_image_free(data);
 		glGenerateMipmap(GL_TEXTURE_2D);
 
 		// set the texture wrapping parameters
@@ -353,7 +377,6 @@ unsigned int loadTexture(char const* path) {
 	else
 	{
 		cout << "[Err] > msg : Failed to load texture at path: " << path << endl;
-		stbi_image_free(data);
 	}
 
 	return textureID;
