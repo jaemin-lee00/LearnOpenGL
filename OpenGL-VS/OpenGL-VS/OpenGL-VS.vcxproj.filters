@@ -35,7 +35,13 @@
     <None Include="src\shaders\advanced_lighting.vs">
       <Filter>shaders</Filter>
     </None>
+    <None Include="src\shaders\hdr.vs">
+      <Filter>shaders</Filter>
+    </None>
     <None Include="src\shaders\advanced_lighting.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="src\shaders\hdr.fs">
       <Filter>shaders</Filter>
     </None>
   </ItemGroup>
