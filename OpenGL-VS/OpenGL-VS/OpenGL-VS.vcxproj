@@ -161,10 +161,13 @@
     <ClInclude Include="src\shaders\shader_s.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\shaders\advanced_lighting.fs" />
-    <None Include="src\shaders\hdr.fs" />
-    <None Include="src\shaders\advanced_lighting.vs" />
-    <None Include="src\shaders\hdr.vs" />
+    <None Include="src\shaders\7.bloom.vs" />
+    <None Include="src\shaders\7.bloom.fs" />
+    <None Include="src\shaders\7.light_box.fs" />
+    <None Include="src\shaders\7.blur.vs" />
+    <None Include="src\shaders\7.blur.fs" />
+    <None Include="src\shaders\7.bloom_final.vs" />
+    <None Include="src\shaders\7.bloom_final.fs" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

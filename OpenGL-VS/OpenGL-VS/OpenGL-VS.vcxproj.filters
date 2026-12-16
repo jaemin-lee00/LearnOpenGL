@@ -32,16 +32,25 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\shaders\advanced_lighting.vs">
+    <None Include="src\shaders\7.bloom.vs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\hdr.vs">
+    <None Include="src\shaders\7.bloom.fs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\advanced_lighting.fs">
+    <None Include="src\shaders\7.light_box.fs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\hdr.fs">
+    <None Include="src\shaders\7.blur.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="src\shaders\7.blur.fs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="src\shaders\7.bloom_final.vs">
+      <Filter>shaders</Filter>
+    </None>
+    <None Include="src\shaders\7.bloom_final.fs">
       <Filter>shaders</Filter>
     </None>
   </ItemGroup>
