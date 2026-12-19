@@ -32,25 +32,22 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="src\shaders\7.bloom.vs">
+    <None Include="src\shaders\8.2.g_buffer.vs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\7.bloom.fs">
+    <None Include="src\shaders\8.2.g_buffer.fs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\7.light_box.fs">
+    <None Include="src\shaders\8.2.deferred_shading.vs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\7.blur.vs">
+    <None Include="src\shaders\8.2.deferred_shading.fs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\7.blur.fs">
+    <None Include="src\shaders\8.2.deferred_light_box.vs">
       <Filter>shaders</Filter>
     </None>
-    <None Include="src\shaders\7.bloom_final.vs">
-      <Filter>shaders</Filter>
-    </None>
-    <None Include="src\shaders\7.bloom_final.fs">
+    <None Include="src\shaders\8.2.deferred_light_box.fs">
       <Filter>shaders</Filter>
     </None>
   </ItemGroup>
